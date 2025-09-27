@@ -1,0 +1,12 @@
+
+#Query
+================
+SELECT o.customer_id as customer_id,c.name as name,c.email as email,sum(amount) as total_spent
+FROM orders o
+JOIN customers as c ON o.customer_id=c.id
+WHERE LEFT(order_date,4)='2024' GROUP BY customer_id ORDER BY total_spent LIMIT 5
+
+
+
+Explain the indexing strategy used to optimize the query.
+Index can apply on columns name, email and order_date for faster searching and sorting.
